@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leomise Enterprise — Home Cleaning Products</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1f3c;
+    --navy-mid: #1a3a6b;
+    --green: #0f6e56;
+    --green-light: #5dcaa5;
+    --green-pale: #d6f5ec;
+    --yellow: #f5c518;
+    --yellow-dark: #ba7517;
+    --red: #c0392b;
+    --white: #ffffff;
+    --off-white: #f8f9fa;
+    --text-dark: #1a1a2e;
+    --text-muted: #555;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--navy);
+    padding: 14px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--yellow);
+  }
+  .logo span { color: var(--green-light); }
+  nav a.cta-nav {
+    background: var(--red);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  nav a.cta-nav:hover { background: #a93226; transform: scale(1.04); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #0f3d6e 100%);
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 6% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(93,202,165,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,197,24,0.1) 0%, transparent 70%);
+    bottom: -80px; left: -60px;
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 780px; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--green);
+    color: var(--green-pale);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    animation: fadeDown 0.7s ease both;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    letter-spacing: 4px;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 10px;
+    animation: fadeDown 0.7s 0.1s ease both;
+  }
+  .hero h1 span { color: var(--yellow); }
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: rgba(255,255,255,0.75);
+    max-width: 580px;
+    margin: 0 auto 16px;
+    line-height: 1.7;
+    animation: fadeDown 0.7s 0.2s ease both;
+  }
+  .hero-tagline {
+    font-size: 1rem;
+    color: var(--green-light);
+    font-weight: 700;
+    margin-bottom: 36px;
+    animation: fadeDown 0.7s 0.3s ease both;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeDown 0.7s 0.4s ease both;
+  }
+  .btn-primary {
+    background: var(--yellow);
+    color: var(--navy);
+    padding: 15px 36px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(245,197,24,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(245,197,24,0.55); }
+  .btn-secondary {
+    border: 2px solid rgba(255,255,255,0.4);
+    color: white;
+    padding: 13px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: white; background: rgba(255,255,255,0.08); }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 56px;
+    flex-wrap: wrap;
+    animation: fadeDown 0.7s 0.5s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--yellow);
+    letter-spacing: 2px;
+  }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ── SELLING POINT ── */
+  .selling-point {
+    background: var(--green);
+    padding: 70px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+  .sp-text { max-width: 500px; }
+  .sp-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green-pale);
+    margin-bottom: 12px;
+  }
+  .sp-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--white);
+    letter-spacing: 3px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .sp-text h2 span { color: var(--yellow); }
+  .sp-text p {
+    color: rgba(255,255,255,0.85);
+    line-height: 1.75;
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+  }
+  .sp-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .sp-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .sp-features li::before {
+    content: '✓';
+    background: var(--yellow);
+    color: var(--navy);
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .sp-video {
+    background: rgba(0,0,0,0.25);
+    border-radius: 16px;
+    width: 300px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255,255,255,0.2);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: pointer;
+  }
+  .sp-video:hover { border-color: var(--yellow); background: rgba(0,0,0,0.35); }
+  .play-btn {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+    transition: transform 0.2s;
+  }
+  .sp-video:hover .play-btn { transform: scale(1.1); }
+  .play-btn svg { width: 24px; fill: var(--navy); margin-left: 4px; }
+  .sp-video p { color: white; font-weight: 700; font-size: 0.95rem; }
+  .sp-video span { color: rgba(255,255,255,0.6); font-size: 0.8rem; margin-top: 4px; }
+
+  /* ── PRODUCTS ── */
+  .products {
+    background: var(--off-white);
+    padding: 80px 6%;
+    text-align: center;
+  }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: 3px;
+    color: var(--navy);
+    margin-bottom: 50px;
+  }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .product-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 16px 20px;
+    border: 1.5px solid #e8eaed;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-align: center;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+  .product-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+  }
+  .product-card h3 { font-size: 0.95rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .product-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+  .product-card .size-badge {
+    display: inline-block;
+    background: var(--green-pale);
+    color: var(--green);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+
+  /* ── BUNDLES ── */
+  .bundles {
+    background: var(--navy);
+    padding: 80px 6%;
+    text-align: center;
+  }
+  .bundles .section-label { color: var(--green-light); }
+  .bundles .section-title { color: white; }
+  .bundle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1050px;
+    margin: 0 auto;
+  }
+  .bundle-card {
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 32px 28px;
+    text-align: left;
+    position: relative;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .bundle-card:hover { border-color: var(--green-light); background: rgba(255,255,255,0.08); }
+  .bundle-card.featured {
+    border: 2px solid var(--yellow);
+    background: rgba(245,197,24,0.06);
+  }
+  .bundle-badge {
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--yellow);
+    color: var(--navy);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 4px 16px;
+    border-radius: 12px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .bundle-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: white;
+    margin-bottom: 4px;
+  }
+  .bundle-items {
+    list-style: none;
+    margin: 18px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bundle-items li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+  }
+  .bundle-items li::before {
+    content: '•';
+    color: var(--green-light);
+    font-size: 1.2rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .bundle-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 18px 0; }
+  .bundle-price { font-family: 'Bebas Neue', sans-serif; font-size: 2.4rem; color: var(--yellow); letter-spacing: 2px; }
+  .bundle-delivery { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 4px; margin-bottom: 20px; }
+  .bundle-delivery strong { color: var(--green-light); }
+  .btn-bundle {
+    display: block;
+    text-align: center;
+    background: var(--green);
+    color: white;
+    padding: 13px;
+    border-radius: 25px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .bundle-card.featured .btn-bundle { background: var(--yellow); color: var(--navy); }
+  .btn-bundle:hover { transform: scale(1.02); opacity: 0.92; }
+
+  /* ── WHY ── */
+  .why {
+    background: white;
+    padding: 80px 6%;
+    text-align: center;
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 28px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .why-card {
+    padding: 28px 20px;
+    border-radius: 16px;
+    background: var(--off-white);
+    border: 1px solid #e8eaed;
+  }
+  .why-icon { font-size: 2.2rem; margin-bottom: 14px; }
+  .why-card h3 { font-size: 1rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .why-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── ORDER ── */
+  .order-section {
+    background: linear-gradient(135deg, var(--green) 0%, #0a4d3c 100%);
+    padding: 80px 6%;
+    text-align: center;
+  }
+  .order-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: white;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+  .order-section p { color: rgba(255,255,255,0.8); margin-bottom: 36px; font-size: 1.05rem; }
+
+  .order-form {
+    background: white;
+    border-radius: 20px;
+    padding: 40px 36px;
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-weight: 700; font-size: 0.85rem; color: var(--navy); margin-bottom: 7px; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #dde0e8;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    background: #fafafa;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--green); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .submit-btn {
+    width: 100%;
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 30px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 8px;
+  }
+  .submit-btn:hover { background: var(--navy-mid); transform: translateY(-1px); }
+  .form-note { font-size: 0.78rem; color: var(--text-muted); text-align: center; margin-top: 14px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    padding: 30px 6%;
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+  }
+  footer a { color: var(--yellow); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SUCCESS ── */
+  .success-msg {
+    display: none;
+    background: var(--green-pale);
+    border: 1.5px solid var(--green-light);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    color: var(--green);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">LEOMISE<span>.</span></div>
+  <a href="#order" class="cta-nav">Order Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>SPARKLING <span>CLEAN</span><br>EVERY TIME</h1>
+    <p class="hero-sub">Helping families &amp; busy professionals keep their home spotless with eco-friendly, professional-grade cleaning products.</p>
+    <p class="hero-tagline">✨ Eco-Friendly &nbsp;|&nbsp; 2-in-1 Formula &nbsp;|&nbsp; Long-Lasting Freshness</p>
+    <div class="hero-btns">
+      <a href="#bundles" class="btn-primary">Shop Bundles</a>
+      <a href="#order" class="btn-secondary">Place an Order</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">1K+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Products</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELLING POINT: Mopping Liquid -->
+<section class="selling-point">
+  <div class="sp-text">
+    <div class="sp-label">⭐ Our Star Product</div>
+    <h2>THE 2-IN-1 <span>MOPPING LIQUID</span> YOU'VE BEEN WAITING FOR</h2>
+    <p>One product that does it all — cleans AND freshens your floors simultaneously. No more buying two separate products!</p>
+    <ul class="sp-features">
+      <li>Removes the most stubborn stains with ease</li>
+      <li>Lathers/foams richly — no detergent needed</li>
+      <li>Antibacterial &amp; odour control formula</li>
+      <li>Saves you money — 2 products in 1 bottle</li>
+      <li>Leaves a long-lasting fresh scent</li>
+    </ul>
+  </div>
+  <a href="https://www.instagram.com/reel/DUgFYDciKiK/?igsh=N3ZvcXo5d2V2b3Fx" target="_blank" class="sp-video">
+    <div class="play-btn">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </div>
+    <p>See It In Action</p>
+    <span>Watch the Instagram Reel ↗</span>
+  </a>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-label">Our Products</div>
+  <div class="section-title">THE FULL LEOMISE RANGE</div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-icon" style="background:#e8f5e9;">🧹</div>
+      <h3>Mopping Air Freshener</h3>
+      <p>Perfumed antiseptic &amp; antibacterial odour control</p>
+      <div class="size-badge">1L / 4L</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon" style="background:#e3f2fd;">🌿</div>
+      <h3>Air Freshener</h3>
+      <p>Healthy, fresh &amp; cool — transforms any room</p>
+      <div class="size-badge">500ml / 4L</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon" style="background:#fff8e1;">🍋</div>
+      <h3>Dish Wash</h3>
+      <p>Every dish wishes to stay clean — lime fresh formula</p>
+      <div class="size-badge">4L</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon" style="background:#fce4ec;">🚿</div>
+      <h3>Tiles &amp; Toilet Cleaner</h3>
+      <p>Deep-cleans tiles, toilets &amp; bathroom surfaces</p>
+      <div class="size-badge">4L</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon" style="background:#ede7f6;">👕</div>
+      <h3>Perfume Wash</h3>
+      <p>Laundry wash with a long-lasting fragrance boost</p>
+      <div class="size-badge">2L</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon" style="background:#e0f7fa;">🧺</div>
+      <h3>Fabric Conditioner</h3>
+      <p>Megapack softener — leaves clothes ultra-soft &amp; fresh</p>
+      <div class="size-badge">2L</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon" style="background:#f1f8e9;">🪟</div>
+      <h3>Glass Cleaner</h3>
+      <p>Streak-free shine on all glass surfaces</p>
+      <div class="size-badge">500ml</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon" style="background:#fff3e0;">🦟</div>
+      <h3>Insecticide</h3>
+      <p>Fast-acting insect control for a pest-free home</p>
+      <div class="size-badge">250ml</div>
+    </div>
+  </div>
+</section>
+
+<!-- BUNDLES -->
+<section class="bundles" id="bundles">
+  <div class="section-label">Value Bundles</div>
+  <div class="section-title">SAVE MORE WITH OUR BUNDLES</div>
+  <div class="bundle-grid">
+
+    <!-- 4-in-1 -->
+    <div class="bundle-card">
+      <div class="bundle-name">4-in-1 Home Sparkle Bundle</div>
+      <ul class="bundle-items">
+        <li>4L Tiles &amp; Toilet Cleaner</li>
+        <li>4L Dish Wash</li>
+        <li>4L Mopping Air Freshener</li>
+        <li>4L Air Freshener</li>
+      </ul>
+      <hr class="bundle-divider">
+      <div class="bundle-price">₦55,000</div>
+      <div class="bundle-delivery"><strong>Free Delivery</strong> included</div>
+      <a href="#order" class="btn-bundle">Order This Bundle</a>
+    </div>
+
+    <!-- 5-in-1 -->
+    <div class="bundle-card featured">
+      <div class="bundle-badge">🔥 Best Value</div>
+      <div class="bundle-name">5-in-1 Smart Cleaning Bundle</div>
+      <ul class="bundle-items">
+        <li>4L Tiles &amp; Toilet Cleaner</li>
+        <li>4L Dish Wash</li>
+        <li>2L Laundry Wash</li>
+        <li>2L Fabric Conditioner</li>
+        <li>1L Mopping Air Freshener</li>
+      </ul>
+      <hr class="bundle-divider">
+      <div class="bundle-price">₦40,000</div>
+      <div class="bundle-delivery"><strong>50% off delivery</strong> fee</div>
+      <a href="#order" class="btn-bundle">Order This Bundle</a>
+    </div>
+
+    <!-- 6-in-1 -->
+    <div class="bundle-card">
+      <div class="bundle-name">6-in-1 Home Hygiene Bundle</div>
+      <ul class="bundle-items">
+        <li>4L Tiles &amp; Toilet Cleaner</li>
+        <li>4L Dish Wash</li>
+        <li>1L Mopping Air Freshener</li>
+        <li>500ml Air Freshener</li>
+        <li>500ml Glass Cleaner</li>
+        <li>250ml Insecticide</li>
+      </ul>
+      <hr class="bundle-divider">
+      <div class="bundle-price">₦30,000</div>
+      <div class="bundle-delivery">Was <s style="color:rgba(255,255,255,0.35)">₦35,000</s> — save ₦5,000</div>
+      <a href="#order" class="btn-bundle">Order This Bundle</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-label">Why Leomise</div>
+  <div class="section-title" style="color:var(--navy)">TRUSTED BY 1,000+ FAMILIES</div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🌿</div>
+      <h3>Eco-Friendly Formula</h3>
+      <p>Safe for your family and the environment without compromising cleaning power.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <h3>Save More Money</h3>
+      <p>Our 2-in-1 products replace two bottles — you get more value for every naira spent.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏠</div>
+      <h3>Whole Home Coverage</h3>
+      <p>From kitchen to bathroom to laundry — we cover every corner of your home.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🚚</div>
+      <h3>Fast Delivery</h3>
+      <p>We deliver to your doorstep quickly and securely across Nigeria.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section class="order-section" id="order">
+  <h2>PLACE YOUR ORDER TODAY</h2>
+  <p>Fill the form below and we'll reach out to confirm your order shortly.</p>
+  <div class="order-form">
+    <div class="form-group">
+      <label>Full Name *</label>
+      <input type="text" id="fname" placeholder="Your name" required>
+    </div>
+    <div class="form-group">
+      <label>Phone Number *</label>
+      <input type="tel" id="fphone" placeholder="e.g. 08012345678" required>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="femail" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label>Delivery Address *</label>
+      <input type="text" id="faddress" placeholder="Street, City, State" required>
+    </div>
+    <div class="form-group">
+      <label>Select Bundle *</label>
+      <select id="fbundle" required>
+        <option value="">— Choose a bundle —</option>
+        <option value="4-in-1 Home Sparkle Bundle ₦55,000">4-in-1 Home Sparkle Bundle — ₦55,000 (Free delivery)</option>
+        <option value="5-in-1 Smart Cleaning Bundle ₦40,000">5-in-1 Smart Cleaning Bundle — ₦40,000 (50% delivery off)</option>
+        <option value="6-in-1 Home Hygiene Bundle ₦30,000">6-in-1 Home Hygiene Bundle — ₦30,000 (was ₦35,000)</option>
+        <option value="Individual Products">Individual Products (specify below)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Additional Notes</label>
+      <textarea id="fnotes" placeholder="Any specific requests or individual product details..."></textarea>
+    </div>
+    <button class="submit-btn" onclick="submitOrder()">✅ Submit Order</button>
+    <div class="success-msg" id="successMsg">
+      🎉 Thank you! Your order has been received. We'll contact you shortly to confirm.
+    </div>
+    <p class="form-note">Orders are sent to <a href="mailto:leomiseenterprise@gmail.com">leomiseenterprise@gmail.com</a><br>We'll confirm your order via call or WhatsApp.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:8px;font-size:1rem;color:rgba(255,255,255,0.7);font-weight:700;">LEOMISE ENTERPRISE</p>
+  <p>📧 <a href="mailto:leomiseenterprise@gmail.com">leomiseenterprise@gmail.com</a></p>
+  <p style="margin-top:10px;">© 2026 Leomise Enterprise. All rights reserved.</p>
+</footer>
+
+<script>
+function submitOrder() {
+  const name = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  const address = document.getElementById('faddress').value.trim();
+  const bundle = document.getElementById('fbundle').value;
+  const email = document.getElementById('femail').value.trim();
+  const notes = document.getElementById('fnotes').value.trim();
+
+  if (!name || !phone || !address || !bundle) {
+    alert('Please fill in all required fields (Name, Phone, Address, Bundle).');
+    return;
+  }
+
+  const subject = encodeURIComponent('New Order from Leomise Landing Page');
+  const body = encodeURIComponent(
+    'NEW ORDER RECEIVED\n\n' +
+    'Name: ' + name + '\n' +
+    'Phone: ' + phone + '\n' +
+    'Email: ' + (email || 'Not provided') + '\n' +
+    'Address: ' + address + '\n' +
+    'Bundle: ' + bundle + '\n' +
+    'Notes: ' + (notes || 'None') + '\n\n' +
+    'Sent from Leomise Landing Page'
+  );
+
+  window.location.href = 'mailto:leomiseenterprise@gmail.com?subject=' + subject + '&body=' + body;
+
+  document.getElementById('successMsg').style.display = 'block';
+  document.getElementById('fname').value = '';
+  document.getElementById('fphone').value = '';
+  document.getElementById('femail').value = '';
+  document.getElementById('faddress').value = '';
+  document.getElementById('fbundle').value = '';
+  document.getElementById('fnotes').value = '';
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
